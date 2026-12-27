@@ -6,13 +6,13 @@ int addProduct(Product newProduct)
 {
     int i;
 
-    // Checks if the product ID is valid
+    // Checks if the product ID inputted is valid (it must be greater than 0 like sas we stated)
     if (newProduct.id <= 0)
     {
         return INVALID_ID;
     }
 
-    // Checks if the product ID already exists
+    // Checks if the product ID already exists when user types it in
     for (i = 0; i < productCount; i++)
     {
         if (products[i].id == newProduct.id)
@@ -27,25 +27,25 @@ int addProduct(Product newProduct)
         return EMPTY_NAME;
     }
 
-    // Checks if the price is valid
+    // Checks if the price inputted is valid
     if (newProduct.price < 0)
     {
         return INVALID_PRICE;
     }
 
-    // Checks if the quantity is valid
+    // Checks if the quantity inputted is valid
     if (newProduct.quantity < 0)
     {
         return INVALID_QUANTITY;
     }
 
-    // Checks if the inventory is full
+    // Checks if the inventory is full - (50 Products Max )
     if (productCount >= Max_Products)
     {
         return INVENTORY_FULL;
     }
 
-    // Add the product to the inventory
+    // Adds the product to the shared inventory (inventory.c)
     products[productCount] = newProduct;
 
     // Increase the product count
