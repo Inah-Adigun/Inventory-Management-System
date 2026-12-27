@@ -24,5 +24,8 @@ The project follows the Software Development Life Cycle (SDLC), with emphasis on
 ## Project Status
 Currently in the planning and requirements analysis stage.
 
+## Prototype 
+View the prototype design phase of our inventory system ("https://www.figma.com/design/5ENJwrkKmWZRNN6INpitCE/Inventory-System-preview?node-id=0-1&t=HpoRRnP4BH2RTIad-1")
+
 ## Institution
 Fountain University, Osogbo
