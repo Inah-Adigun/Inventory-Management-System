@@ -1,3 +1,4 @@
+#include <string.h>
 #include <stdio.h>
 #include "products.h"
 #include "inventory.h"
@@ -5,40 +6,90 @@
 #include "view_products.h"
 #include "search_products.h"
 #include "update_quantity.h"
+#include "file_handling.h"
+int getIntegerInput(void)
+{
+    int value;
+    char line[100];
+
+    while (1)
+    {
+        if (fgets(line, sizeof(line), stdin) != NULL &&
+            sscanf(line, "%d", &value) == 1)
+        {
+            return value;
+        }
+
+        printf("Invalid input. Please enter a whole number: ");
+    }
+}
+double getDoubleInput(void)
+{
+    double value;
+    char line[100];
+    char extra;
+    while (1)
+    {
+        if (fgets(line, sizeof(line), stdin) != NULL &&
+            sscanf(line, "%lf %c", &value, &extra) == 1)
+        {
+            return value;
+        }
+
+        printf("Invalid input. Please enter a valid price: ");
+    }
+}
 void addProductMenu()
 {
     Product newProduct;
     int result;
-
     printf("\nEnter Product ID: ");
-    scanf("%d", &newProduct.id);
-
+    newProduct.id = getIntegerInput();
     printf("Enter Product Name: ");
-    scanf(" %99[^\n]", newProduct.name);
-
+    fgets(newProduct.name, sizeof(newProduct.name), stdin);
+    newProduct.name[strcspn(newProduct.name, "\n")] = '\0';
     printf("Enter Product Price: ");
-    scanf("%lf", &newProduct.price);
-
+    newProduct.price = getDoubleInput();
     printf("Enter Product Quantity: ");
-    scanf("%d", &newProduct.quantity);
-
+    newProduct.quantity = getIntegerInput();
     result = addProduct(newProduct);
-
     if (result == PRODUCT_ADDED)
-        printf("\nProduct added successfully!\n");
-    else
-        printf("\nFailed to add product. Error code: %d\n", result);
+        {
+    saveRecords();
+    printf("\nProduct added successfully!\n");
+}
+    else if (result == INVALID_ID)
+{
+    printf("\nInvalid Product ID.\n");
+}
+else if (result == DUPLICATE_ID)
+{
+    printf("\nDuplicate Product ID. Product already exists.\n");
+}
+else if (result == EMPTY_NAME)
+{
+    printf("\nProduct name cannot be empty.\n");
+}
+else if (result == INVALID_PRICE)
+{
+    printf("\nInvalid product price.\n");
+}
+else if (result == INVALID_QUANTITY)
+{
+    printf("\nInvalid product quantity.\n");
+}
+else if (result == INVENTORY_FULL)
+{
+    printf("\nInventory is full.\n");
+}
 }
 void searchProductMenu()
 {
     int id;
     int index;
-
     printf("\nEnter Product ID to search: ");
-    scanf("%d", &id);
-
+    id = getIntegerInput();
     index = searchProduct(id);
-
     if (index == -1)
     {
         printf("\nProduct not found.\n");
@@ -56,18 +107,14 @@ void updateQuantityMenu()
 {
     int id, amount, operation;
     int result;
-
     printf("\nEnter Product ID: ");
-    scanf("%d", &id);
-
+    id = getIntegerInput();
     printf("1. Increase Stock\n");
     printf("2. Decrease Stock\n");
     printf("Choose operation: ");
-    scanf("%d", &operation);
-
+    operation = getIntegerInput();
     printf("Enter quantity: ");
-    scanf("%d", &amount);
-
+    amount = getIntegerInput();
     if (operation == 1)
         result = updateQuantity(id, amount, INCREASE_STOCK);
     else if (operation == 2)
@@ -77,9 +124,11 @@ void updateQuantityMenu()
         printf("\nInvalid operation.\n");
         return;
     }
-
     if (result == QUANTITY_UPDATED)
-        printf("\nQuantity updated successfully!\n");
+        {
+    saveRecords();
+    printf("\nQuantity updated successfully!\n");
+}
     else if (result == PRODUCT_NOT_FOUND)
         printf("\nProduct not found.\n");
     else if (result == INVALID_AMOUNT)
@@ -91,6 +140,7 @@ void updateQuantityMenu()
 }
 int main()
 {
+    loadRecords();
     int choice;
     do
     {
@@ -101,7 +151,7 @@ int main()
         printf("4. Update Quantity\n");
         printf("5. Exit\n");
         printf("Enter your choice: ");
-        scanf("%d", &choice);
+        choice = getIntegerInput();
         switch (choice)
         {
             case 1:
