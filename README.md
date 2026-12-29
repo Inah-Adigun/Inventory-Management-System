@@ -60,24 +60,27 @@ View the graphical design preview of the Inventory Management System:
 ### Steps
 
 1. Clone or download this repository.
-2. Open the project folder in Visual Studio Code.
-3. Open the terminal and navigate to the `src` folder.
-4. Compile the program using:
+2. Extract the project folder if downloaded as a ZIP.
+3. Open the `Inventory-Management-System` folder in Visual Studio Code.
+4. Open the terminal in the main project folder (not inside `src`).
+5. Compile the program using:
 
 ```bash
-gcc main.c inventory.c add_products.c view_products.c search_products.c update_quantity.c file_handling.c -o inventory.exe
+gcc src/main.c src/inventory.c src/add_products.c src/view_products.c src/search_products.c src/update_quantity.c src/file_handling.c -o inventory.exe
 ```
 
-5. Run the application:
+6. Run the application.
 
-```bash
-./inventory.exe
-```
-
-On Windows PowerShell, use:
+For Windows PowerShell:
 
 ```powershell
 .\inventory.exe
+```
+
+For Linux/macOS:
+
+```bash
+./inventory.exe
 ```
 ## How to Test
 
