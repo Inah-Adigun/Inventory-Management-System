@@ -38,6 +38,10 @@ The project follows the Software Development Life Cycle (SDLC), with emphasis on
 
 The system is divided into smaller modules, with each module responsible for a specific operation.
 
+<<<<<<< HEAD
+## Prototype 
+View the prototype design phase of our inventory system "[https://www.figma.com/design/5ENJwrkKmWZRNN6INpitCE/Inventory-System-preview?node-id=0-1&t=HpoRRnP4BH2RTIad-1]
+=======
 ## Screenshots
 
 Screenshots demonstrating the application's features and operations can be found in the [`screenshots`](screenshots/) folder.
@@ -92,6 +96,7 @@ The application should display appropriate messages when operations succeed or i
 The console-based application has been implemented and tested. Its main functions, input validation, and file handling are working.
 
 Further documentation and presentation preparation are ongoing.
+>>>>>>> 055d1dd85595bbcacd868ba98930e7c1c670fe65
 
 ## Institution
 
