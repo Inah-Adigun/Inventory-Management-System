@@ -11,11 +11,12 @@ int getIntegerInput(void)
 {
     int value;
     char line[100];
+    char extra;
 
     while (1)
     {
         if (fgets(line, sizeof(line), stdin) != NULL &&
-            sscanf(line, "%d", &value) == 1)
+            sscanf(line, "%d %c", &value, &extra) == 1)
         {
             return value;
         }
@@ -27,15 +28,85 @@ double getDoubleInput(void)
 {
     double value;
     char line[100];
+    char cleaned[100];
     char extra;
+    int i, j;
+    int digitsInGroup;
+    int commaSeen;
+    int decimalSeen;
+    int valid;
+
     while (1)
     {
-        if (fgets(line, sizeof(line), stdin) != NULL &&
-            sscanf(line, "%lf %c", &value, &extra) == 1)
+        if (fgets(line, sizeof(line), stdin) != NULL)
         {
-            return value;
-        }
+            i = 0;
+            j = 0;
+            digitsInGroup = 0;
+            commaSeen = 0;
+            decimalSeen = 0;
+            valid = 1;
 
+            /* Skip leading spaces */
+            while (line[i] == ' ')
+                i++;
+
+            for (; line[i] != '\0' && line[i] != '\n'; i++)
+            {
+                if (line[i] >= '0' && line[i] <= '9')
+                {
+                    cleaned[j++] = line[i];
+                    digitsInGroup++;
+                }
+                else if (line[i] == ',')
+                {
+                    if (decimalSeen || digitsInGroup == 0 ||
+                        (commaSeen && digitsInGroup != 3) ||
+                        (!commaSeen && digitsInGroup > 3))
+                    {
+                        valid = 0;
+                        break;
+                    }
+
+                    commaSeen = 1;
+                    digitsInGroup = 0;
+                }
+                else if (line[i] == '.' && !decimalSeen)
+                {
+                    if (digitsInGroup == 0 ||
+                        (commaSeen && digitsInGroup != 3))
+                    {
+                        valid = 0;
+                        break;
+                    }
+                    decimalSeen = 1;
+                    cleaned[j++] = '.';
+                    digitsInGroup = 0;
+                }
+                else if (line[i] == ' ' || line[i] == '\t')
+                {
+                    while (line[i] == ' ' || line[i] == '\t')
+                        i++;
+
+                    if (line[i] != '\n' && line[i] != '\0')
+                        valid = 0;
+
+                    break;
+                }
+                else
+                {
+                    valid = 0;
+                    break;
+                }
+            }
+            cleaned[j] = '\0';
+            if (valid && j > 0 && digitsInGroup > 0 &&
+                (!commaSeen || decimalSeen || digitsInGroup == 3) &&
+                sscanf(cleaned, "%lf %c", &value, &extra) == 1)
+            {
+                return value;
+            }
+        }
         printf("Invalid input. Please enter a valid price: ");
     }
 }
